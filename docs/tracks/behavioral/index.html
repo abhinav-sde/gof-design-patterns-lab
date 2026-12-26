@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Behavioral" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Behavioral — GoF Patterns</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">GoF Patterns</span>
+          <span class="brand-tagline">Creational · Structural · Behavioral</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link active" href="./index.html" title="Behavioral">T1</a></li><li><a class="nav-link" href="../creational/index.html" title="Creational">T2</a></li><li><a class="nav-link" href="../overview/index.html" title="Overview">T3</a></li><li><a class="nav-link" href="../structural/index.html" title="Structural">T4</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link active" href="./index.html">Behavioral</a></li><li><a class="mobile-nav-link" href="../creational/index.html">Creational</a></li><li><a class="mobile-nav-link" href="../overview/index.html">Overview</a></li><li><a class="mobile-nav-link" href="../structural/index.html">Structural</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <span>Behavioral</span></p>
+        <div class="page-banner"><p class="kicker">Track</p><h1>Behavioral</h1><p class="dek">11 notes in this track.</p></div>
+        <div class="note-list"><a class="note-row" href="../../notes/behavioral-chain-of-responsibility/index.html"><strong>Chain of Responsibility Pattern</strong><small>Behavioral/Chain of Responsibility.md</small></a><a class="note-row" href="../../notes/behavioral-command/index.html"><strong>Command Pattern</strong><small>Behavioral/Command.md</small></a><a class="note-row" href="../../notes/behavioral-interpreter/index.html"><strong>Interpreter Pattern</strong><small>Behavioral/Interpreter.md</small></a><a class="note-row" href="../../notes/behavioral-iterator/index.html"><strong>Iterator Pattern</strong><small>Behavioral/Iterator.md</small></a><a class="note-row" href="../../notes/behavioral-mediator/index.html"><strong>Mediator Pattern</strong><small>Behavioral/Mediator.md</small></a><a class="note-row" href="../../notes/behavioral-memento/index.html"><strong>Memento Pattern</strong><small>Behavioral/Memento.md</small></a><a class="note-row" href="../../notes/behavioral-observer/index.html"><strong>Observer Pattern</strong><small>Behavioral/Observer.md</small></a><a class="note-row" href="../../notes/behavioral-state/index.html"><strong>State Pattern</strong><small>Behavioral/State.md</small></a><a class="note-row" href="../../notes/behavioral-strategy/index.html"><strong>Strategy Pattern</strong><small>Behavioral/Strategy.md</small></a><a class="note-row" href="../../notes/behavioral-template-method/index.html"><strong>Template Method Pattern</strong><small>Behavioral/Template Method.md</small></a><a class="note-row" href="../../notes/behavioral-visitor/index.html"><strong>Visitor Pattern</strong><small>Behavioral/Visitor.md</small></a></div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>GoF Patterns is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Chain of Responsibility Pattern","track":"Behavioral","text":"# Chain of Responsibility Pattern ## Definition The **Chain of Responsibility Pattern** is a behavioral design pattern that lets you pass requests along a chain of handlers. Upon r","url":"../../notes/behavioral-chain-of-responsibility/index.html"},{"title":"Command Pattern","track":"Behavioral","text":"# Command Pattern ## Definition The **Command Pattern** is a behavioral design pattern that turns a request into a stand-alone object that contains all information about the reques","url":"../../notes/behavioral-command/index.html"},{"title":"Interpreter Pattern","track":"Behavioral","text":"# Interpreter Pattern ## Definition The **Interpreter Pattern** is a behavioral design pattern that defines a grammatical representation for a language and provides an interpreter ","url":"../../notes/behavioral-interpreter/index.html"},{"title":"Iterator Pattern","track":"Behavioral","text":"# Iterator Pattern ## Definition The **Iterator Pattern** is a behavioral design pattern that lets you traverse elements of a collection without exposing its underlying representat","url":"../../notes/behavioral-iterator/index.html"},{"title":"Mediator Pattern","track":"Behavioral","text":"# Mediator Pattern ## Definition The **Mediator Pattern** is a behavioral design pattern that lets you reduce chaotic dependencies between objects. The pattern restricts direct com","url":"../../notes/behavioral-mediator/index.html"},{"title":"Memento Pattern","track":"Behavioral","text":"# Memento Pattern ## Definition The **Memento Pattern** is a behavioral design pattern that lets you save and restore the previous state of an object without revealing the details ","url":"../../notes/behavioral-memento/index.html"},{"title":"Observer Pattern","track":"Behavioral","text":"# Observer Pattern ## Definition The **Observer Pattern** is a behavioral design pattern that lets you define a subscription mechanism to notify multiple objects about any events t","url":"../../notes/behavioral-observer/index.html"},{"title":"State Pattern","track":"Behavioral","text":"# State Pattern ## Definition The **State Pattern** is a behavioral design pattern that lets an object alter its behavior when its internal state changes. It appears as if the obje","url":"../../notes/behavioral-state/index.html"},{"title":"Strategy Pattern","track":"Behavioral","text":"# Strategy Pattern ## Definition The **Strategy Pattern** is a behavioral design pattern that lets you define a family of algorithms, put each of them into a separate class, and ma","url":"../../notes/behavioral-strategy/index.html"},{"title":"Template Method Pattern","track":"Behavioral","text":"# Template Method Pattern ## Definition The **Template Method Pattern** is a behavioral design pattern that defines the skeleton of an algorithm in the superclass but lets subclass","url":"../../notes/behavioral-template-method/index.html"},{"title":"Visitor Pattern","track":"Behavioral","text":"# Visitor Pattern ## Definition The **Visitor Pattern** is a behavioral design pattern that lets you separate algorithms from the objects on which they operate. It allows you to ad","url":"../../notes/behavioral-visitor/index.html"},{"title":"Abstract Factory Pattern","track":"Creational","text":"# Abstract Factory Pattern ## Definition The **Abstract Factory Pattern** provides an interface for creating families of related or dependent objects without specifying their concr","url":"../../notes/creational-abstract-factory/index.html"},{"title":"Builder Pattern","track":"Creational","text":"# Builder Pattern ## Definition The **Builder Pattern** is a creational design pattern that lets you construct complex objects step by step. The pattern allows you to produce diffe","url":"../../notes/creational-builder/index.html"},{"title":"Factory Method Pattern","track":"Creational","text":"# Factory Method Pattern ## Definition The **Factory Method Pattern** defines an interface for creating an object, but lets subclasses decide which class to instantiate. Factory Me","url":"../../notes/creational-factory-method/index.html"},{"title":"Prototype Pattern","track":"Creational","text":"# Prototype Pattern ## Definition The **Prototype Pattern** is a creational design pattern that lets you copy existing objects without making your code dependent on their classes. ","url":"../../notes/creational-prototype/index.html"},{"title":"Singleton Pattern","track":"Creational","text":"# Singleton Pattern ## Definition The **Singleton Pattern** ensures that a class has only one instance and provides a global point of access to that instance. It is one of the simp","url":"../../notes/creational-singleton/index.html"},{"title":"Design Patterns Interview Questions & Answers","track":"Overview","text":"# Design Patterns Interview Questions & Answers This guide covers common interview questions related to the Gang of Four (GoF) Design Patterns. It is divided into Creational, Struc","url":"../../notes/interview-questions/index.html"},{"title":"Design Patterns: C# vs Java vs C++","track":"Overview","text":"# Design Patterns: C# vs Java vs C++ This document highlights key differences in implementing standard design patterns across these three languages. While the abstract concepts rem","url":"../../notes/language-comparison/index.html"},{"title":"GoF Design Patterns Implementation","track":"Overview","text":"# GoF Design Patterns Implementation Welcome to the Gang of Four Design Patterns repository. This guide covers all 23 patterns grouped as Creational, Structural, and Behavioral, wi","url":"../../notes/readme/index.html"},{"title":"Adapter Pattern","track":"Structural","text":"# Adapter Pattern ## Definition The **Adapter Pattern** is a structural design pattern that allows objects with incompatible interfaces to collaborate. It acts as a wrapper between","url":"../../notes/structural-adapter/index.html"},{"title":"Bridge Pattern","track":"Structural","text":"# Bridge Pattern ## Definition The **Bridge Pattern** is a structural design pattern that lets you split a large class or a set of closely related classes into two separate hierarc","url":"../../notes/structural-bridge/index.html"},{"title":"Composite Pattern","track":"Structural","text":"# Composite Pattern ## Definition The **Composite Pattern** is a structural design pattern that lets you compose objects into tree structures and then work with these structures as","url":"../../notes/structural-composite/index.html"},{"title":"Decorator Pattern","track":"Structural","text":"# Decorator Pattern ## Definition The **Decorator Pattern** is a structural design pattern that lets you attach new behaviors to objects by placing them inside special wrapper obje","url":"../../notes/structural-decorator/index.html"},{"title":"Facade Pattern","track":"Structural","text":"# Facade Pattern ## Definition The **Facade Pattern** is a structural design pattern that provides a simplified interface to a library, a framework, or any other complex set of cla","url":"../../notes/structural-facade/index.html"},{"title":"Flyweight Pattern","track":"Structural","text":"# Flyweight Pattern ## Definition The **Flyweight Pattern** is a structural design pattern that lets you fit more objects into the available amount of RAM by sharing common parts o","url":"../../notes/structural-flyweight/index.html"},{"title":"Proxy Pattern","track":"Structural","text":"# Proxy Pattern ## Definition The **Proxy Pattern** is a structural design pattern that lets you provide a substitute or placeholder for another object. A proxy controls access to ","url":"../../notes/structural-proxy/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

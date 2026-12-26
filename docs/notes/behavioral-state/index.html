@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="State Pattern" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>State Pattern — GoF Patterns</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">GoF Patterns</span>
+          <span class="brand-tagline">Creational · Structural · Behavioral</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link active" href="../../tracks/behavioral/index.html" title="Behavioral">T1</a></li><li><a class="nav-link" href="../../tracks/creational/index.html" title="Creational">T2</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T3</a></li><li><a class="nav-link" href="../../tracks/structural/index.html" title="Structural">T4</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link active" href="../../tracks/behavioral/index.html">Behavioral</a></li><li><a class="mobile-nav-link" href="../../tracks/creational/index.html">Creational</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link" href="../../tracks/structural/index.html">Structural</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/behavioral/index.html">Behavioral</a> / <span>State Pattern</span></p>
+        <article class="prose"><h1 id="state-pattern">State Pattern</h1>
+<h2 id="definition">Definition</h2>
+<p>The <strong>State Pattern</strong> is a behavioral design pattern that lets an object alter its behavior when its internal state changes. It appears as if the object changed its class.</p>
+<h2 id="real-world-analogy">Real-World Analogy</h2>
+<p><strong>Smartphone Lock Screen</strong>: Your phone behaves differently depending on whether it's locked or unlocked.</p>
+<ul>
+<li><strong>Locked</strong>: Pressing buttons might turn on the screen or ask for a password.</li>
+<li><strong>Unlocked</strong>: Pressing buttons launches apps, types messages, etc.</li>
+</ul>
+<p> The phone object delegates the behavior to the current &quot;State&quot; object (LockedState vs UnlockedState).</p>
+<h2 id="structure">Structure</h2>
+<ul>
+<li><strong>Context</strong>: Stores a reference to one of the concrete state objects and delegates to it all state-specific work.</li>
+<li><strong>State</strong>: The interface for encapsulating the behavior associated with a particular state of the Context.</li>
+<li><strong>Concrete States</strong>: Implement various behaviors associated with a state of the Context.</li>
+</ul>
+<h2 id="code-example-c">Code Example (C#)</h2>
+<pre><code>// State Interface
+public abstract class State
+{
+    protected Context _context;
+
+    public void SetContext(Context context)
+    {
+        _context = context;
+    }
+
+    public abstract void Handle1();
+    public abstract void Handle2();
+}
+
+// Context
+public class Context
+{
+    private State _state;
+
+    public Context(State state)
+    {
+        this.TransitionTo(state);
+    }
+
+    public void TransitionTo(State state)
+    {
+        Console.WriteLine($&quot;Context: Transition to {state.GetType().Name}.&quot;);
+        _state = state;
+        _state.SetContext(this);
+    }
+
+    public void Request1() =&gt; _state.Handle1();
+    public void Request2() =&gt; _state.Handle2();
+}
+
+// Concrete State A
+public class ConcreteStateA : State
+{
+    public override void Handle1()
+    {
+        Console.WriteLine(&quot;ConcreteStateA handles request1.&quot;);
+        Console.WriteLine(&quot;ConcreteStateA wants to change the state of the context.&quot;);
+        this._context.TransitionTo(new ConcreteStateB());
+    }
+
+    public override void Handle2()
+    {
+        Console.WriteLine(&quot;ConcreteStateA handles request2.&quot;);
+    }
+}
+
+// Concrete State B
+public class ConcreteStateB : State
+{
+    public override void Handle1()
+    {
+        Console.WriteLine(&quot;ConcreteStateB handles request1.&quot;);
+    }
+
+    public override void Handle2()
+    {
+        Console.WriteLine(&quot;ConcreteStateB handles request2.&quot;);
+        Console.WriteLine(&quot;ConcreteStateB wants to change the state of the context.&quot;);
+        this._context.TransitionTo(new ConcreteStateA());
+    }
+}</code></pre>
+<h2 id="pros-cons">Pros &amp; Cons</h2>
+<h3 id="pros">Pros</h3>
+<ul>
+<li><strong>Single Responsibility Principle</strong>: Organizes the code related to particular states into separate classes.</li>
+<li><strong>Simplification</strong>: Simplifies the code of the context by eliminating bulky state machine conditionals (<code>if</code> or <code>switch</code> statements).</li>
+</ul>
+<h3 id="cons">Cons</h3>
+<ul>
+<li><strong>Overkill</strong>: Applying the pattern can be overkill if a state machine has only a few states or rarely changes.</li>
+<li><strong>Files</strong>: Increases the number of classes (one for each state).</li>
+</ul>
+<hr />
+<h3 id="java-example">Java Example</h3>
+<pre><code>interface State {
+    void doAction(Context context);
+}
+
+class Context {
+    private State state;
+    public void setState(State state) { this.state = state; }
+    public State getState() { return state; }
+}
+
+class StartState implements State {
+    public void doAction(Context context) {
+        System.out.println(&quot;Player is in start state&quot;);
+        context.setState(this);
+    }
+}</code></pre>
+<h3 id="c-example">C++ Example</h3>
+<pre><code>#include &lt;iostream&gt;
+
+class Context;
+
+class State {
+public:
+    virtual void handle(Context* ctx) = 0;
+    virtual ~State() {}
+};
+
+class Context {
+    State* state;
+public:
+    Context(State* s) : state(s) {}
+    void transitionTo(State* s) {
+        std::cout &lt;&lt; &quot;Transitioning state...&quot; &lt;&lt; std::endl;
+        delete state; // Warning: memory management strategy needed here
+        state = s;
+    }
+    void request() { state-&gt;handle(this); }
+};
+
+class ConcreteStateA : public State {
+public:
+    void handle(Context* ctx) override {
+        std::cout &lt;&lt; &quot;State A handles request.&quot; &lt;&lt; std::endl;
+    }
+};</code></pre></article>
+        <div class="pager">
+          <a href="../behavioral-observer/index.html">← Observer Pattern</a>
+          <a href="../behavioral-strategy/index.html">Strategy Pattern →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>GoF Patterns is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Chain of Responsibility Pattern","track":"Behavioral","text":"# Chain of Responsibility Pattern ## Definition The **Chain of Responsibility Pattern** is a behavioral design pattern that lets you pass requests along a chain of handlers. Upon r","url":"../behavioral-chain-of-responsibility/index.html"},{"title":"Command Pattern","track":"Behavioral","text":"# Command Pattern ## Definition The **Command Pattern** is a behavioral design pattern that turns a request into a stand-alone object that contains all information about the reques","url":"../behavioral-command/index.html"},{"title":"Interpreter Pattern","track":"Behavioral","text":"# Interpreter Pattern ## Definition The **Interpreter Pattern** is a behavioral design pattern that defines a grammatical representation for a language and provides an interpreter ","url":"../behavioral-interpreter/index.html"},{"title":"Iterator Pattern","track":"Behavioral","text":"# Iterator Pattern ## Definition The **Iterator Pattern** is a behavioral design pattern that lets you traverse elements of a collection without exposing its underlying representat","url":"../behavioral-iterator/index.html"},{"title":"Mediator Pattern","track":"Behavioral","text":"# Mediator Pattern ## Definition The **Mediator Pattern** is a behavioral design pattern that lets you reduce chaotic dependencies between objects. The pattern restricts direct com","url":"../behavioral-mediator/index.html"},{"title":"Memento Pattern","track":"Behavioral","text":"# Memento Pattern ## Definition The **Memento Pattern** is a behavioral design pattern that lets you save and restore the previous state of an object without revealing the details ","url":"../behavioral-memento/index.html"},{"title":"Observer Pattern","track":"Behavioral","text":"# Observer Pattern ## Definition The **Observer Pattern** is a behavioral design pattern that lets you define a subscription mechanism to notify multiple objects about any events t","url":"../behavioral-observer/index.html"},{"title":"State Pattern","track":"Behavioral","text":"# State Pattern ## Definition The **State Pattern** is a behavioral design pattern that lets an object alter its behavior when its internal state changes. It appears as if the obje","url":"./index.html"},{"title":"Strategy Pattern","track":"Behavioral","text":"# Strategy Pattern ## Definition The **Strategy Pattern** is a behavioral design pattern that lets you define a family of algorithms, put each of them into a separate class, and ma","url":"../behavioral-strategy/index.html"},{"title":"Template Method Pattern","track":"Behavioral","text":"# Template Method Pattern ## Definition The **Template Method Pattern** is a behavioral design pattern that defines the skeleton of an algorithm in the superclass but lets subclass","url":"../behavioral-template-method/index.html"},{"title":"Visitor Pattern","track":"Behavioral","text":"# Visitor Pattern ## Definition The **Visitor Pattern** is a behavioral design pattern that lets you separate algorithms from the objects on which they operate. It allows you to ad","url":"../behavioral-visitor/index.html"},{"title":"Abstract Factory Pattern","track":"Creational","text":"# Abstract Factory Pattern ## Definition The **Abstract Factory Pattern** provides an interface for creating families of related or dependent objects without specifying their concr","url":"../creational-abstract-factory/index.html"},{"title":"Builder Pattern","track":"Creational","text":"# Builder Pattern ## Definition The **Builder Pattern** is a creational design pattern that lets you construct complex objects step by step. The pattern allows you to produce diffe","url":"../creational-builder/index.html"},{"title":"Factory Method Pattern","track":"Creational","text":"# Factory Method Pattern ## Definition The **Factory Method Pattern** defines an interface for creating an object, but lets subclasses decide which class to instantiate. Factory Me","url":"../creational-factory-method/index.html"},{"title":"Prototype Pattern","track":"Creational","text":"# Prototype Pattern ## Definition The **Prototype Pattern** is a creational design pattern that lets you copy existing objects without making your code dependent on their classes. ","url":"../creational-prototype/index.html"},{"title":"Singleton Pattern","track":"Creational","text":"# Singleton Pattern ## Definition The **Singleton Pattern** ensures that a class has only one instance and provides a global point of access to that instance. It is one of the simp","url":"../creational-singleton/index.html"},{"title":"Design Patterns Interview Questions & Answers","track":"Overview","text":"# Design Patterns Interview Questions & Answers This guide covers common interview questions related to the Gang of Four (GoF) Design Patterns. It is divided into Creational, Struc","url":"../interview-questions/index.html"},{"title":"Design Patterns: C# vs Java vs C++","track":"Overview","text":"# Design Patterns: C# vs Java vs C++ This document highlights key differences in implementing standard design patterns across these three languages. While the abstract concepts rem","url":"../language-comparison/index.html"},{"title":"GoF Design Patterns Implementation","track":"Overview","text":"# GoF Design Patterns Implementation Welcome to the Gang of Four Design Patterns repository. This guide covers all 23 patterns grouped as Creational, Structural, and Behavioral, wi","url":"../readme/index.html"},{"title":"Adapter Pattern","track":"Structural","text":"# Adapter Pattern ## Definition The **Adapter Pattern** is a structural design pattern that allows objects with incompatible interfaces to collaborate. It acts as a wrapper between","url":"../structural-adapter/index.html"},{"title":"Bridge Pattern","track":"Structural","text":"# Bridge Pattern ## Definition The **Bridge Pattern** is a structural design pattern that lets you split a large class or a set of closely related classes into two separate hierarc","url":"../structural-bridge/index.html"},{"title":"Composite Pattern","track":"Structural","text":"# Composite Pattern ## Definition The **Composite Pattern** is a structural design pattern that lets you compose objects into tree structures and then work with these structures as","url":"../structural-composite/index.html"},{"title":"Decorator Pattern","track":"Structural","text":"# Decorator Pattern ## Definition The **Decorator Pattern** is a structural design pattern that lets you attach new behaviors to objects by placing them inside special wrapper obje","url":"../structural-decorator/index.html"},{"title":"Facade Pattern","track":"Structural","text":"# Facade Pattern ## Definition The **Facade Pattern** is a structural design pattern that provides a simplified interface to a library, a framework, or any other complex set of cla","url":"../structural-facade/index.html"},{"title":"Flyweight Pattern","track":"Structural","text":"# Flyweight Pattern ## Definition The **Flyweight Pattern** is a structural design pattern that lets you fit more objects into the available amount of RAM by sharing common parts o","url":"../structural-flyweight/index.html"},{"title":"Proxy Pattern","track":"Structural","text":"# Proxy Pattern ## Definition The **Proxy Pattern** is a structural design pattern that lets you provide a substitute or placeholder for another object. A proxy controls access to ","url":"../structural-proxy/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

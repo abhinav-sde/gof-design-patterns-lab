@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Design Patterns Interview Questions &amp; Answers" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Design Patterns Interview Questions &amp; Answers — GoF Patterns</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">GoF Patterns</span>
+          <span class="brand-tagline">Creational · Structural · Behavioral</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/behavioral/index.html" title="Behavioral">T1</a></li><li><a class="nav-link" href="../../tracks/creational/index.html" title="Creational">T2</a></li><li><a class="nav-link active" href="../../tracks/overview/index.html" title="Overview">T3</a></li><li><a class="nav-link" href="../../tracks/structural/index.html" title="Structural">T4</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/behavioral/index.html">Behavioral</a></li><li><a class="mobile-nav-link" href="../../tracks/creational/index.html">Creational</a></li><li><a class="mobile-nav-link active" href="../../tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link" href="../../tracks/structural/index.html">Structural</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/overview/index.html">Overview</a> / <span>Design Patterns Interview Questions &amp; Answers</span></p>
+        <article class="prose"><h1 id="design-patterns-interview-questions-answers">Design Patterns Interview Questions &amp; Answers</h1>
+<p>This guide covers common interview questions related to the Gang of Four (GoF) Design Patterns. It is divided into Creational, Structural, and Behavioral patterns.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<h3 id="creational-patterns">Creational Patterns</h3>
+<ol>
+<li><a href="#1-what-is-the-singleton-pattern-and-when-should-it-be-used">What is the Singleton Pattern and when should it be used?</a></li>
+<li><a href="#2-explain-the-factory-method-pattern">Explain the Factory Method Pattern.</a></li>
+<li><a href="#3-what-is-the-difference-between-abstract-factory-and-factory-method">What is the difference between Abstract Factory and Factory Method?</a></li>
+<li><a href="#4-describe-the-builder-pattern">Describe the Builder Pattern.</a></li>
+<li><a href="#5-what-is-the-prototype-pattern">What is the Prototype Pattern?</a></li>
+</ol>
+<h3 id="structural-patterns">Structural Patterns</h3>
+<ol>
+<li><a href="#6-what-is-the-adapter-pattern">What is the Adapter Pattern?</a></li>
+<li><a href="#7-explain-the-bridge-pattern">Explain the Bridge Pattern.</a></li>
+<li><a href="#8-what-is-the-composite-pattern">What is the Composite Pattern?</a></li>
+<li><a href="#9-describe-the-decorator-pattern-and-how-it-differs-from-inheritance">Describe the Decorator Pattern and how it differs from inheritance.</a></li>
+<li><a href="#10-what-is-the-facade-pattern">What is the Facade Pattern?</a></li>
+<li><a href="#11-explain-the-flyweight-pattern">Explain the Flyweight Pattern.</a></li>
+<li><a href="#12-what-is-the-proxy-pattern">What is the Proxy Pattern?</a></li>
+</ol>
+<h3 id="behavioral-patterns">Behavioral Patterns</h3>
+<ol>
+<li><a href="#13-what-is-the-chain-of-responsibility-pattern">What is the Chain of Responsibility Pattern?</a></li>
+<li><a href="#14-explain-the-command-pattern">Explain the Command Pattern.</a></li>
+<li><a href="#15-what-is-the-interpreter-pattern">What is the Interpreter Pattern?</a></li>
+<li><a href="#16-describe-the-iterator-pattern">Describe the Iterator Pattern.</a></li>
+<li><a href="#17-what-is-the-mediator-pattern">What is the Mediator Pattern?</a></li>
+<li><a href="#18-explain-the-memento-pattern">Explain the Memento Pattern.</a></li>
+<li><a href="#19-what-is-the-observer-pattern">What is the Observer Pattern?</a></li>
+<li><a href="#20-describe-the-state-pattern">Describe the State Pattern.</a></li>
+<li><a href="#21-what-is-the-strategy-pattern">What is the Strategy Pattern?</a></li>
+<li><a href="#22-explain-the-template-method-pattern">Explain the Template Method Pattern.</a></li>
+<li><a href="#23-what-is-the-visitor-pattern">What is the Visitor Pattern?</a></li>
+</ol>
+<h3 id="advanced-questions-sde-2-3-level">Advanced Questions (SDE-2/3 Level)</h3>
+<ol>
+<li><a href="#24-what-is-the-difference-between-proxy-decorator-and-adapter">What is the difference between Proxy, Decorator, and Adapter?</a></li>
+<li><a href="#25-how-do-you-implement-a-thread-safe-singleton">How do you implement a Thread-Safe Singleton?</a></li>
+<li><a href="#26-what-is-the-lapsed-listener-problem-in-the-observer-pattern">What is the &quot;Lapsed Listener&quot; problem in the Observer Pattern?</a></li>
+<li><a href="#27-deep-copy-vs-shallow-copy-in-prototype-pattern">Deep Copy vs. Shallow Copy in Prototype Pattern?</a></li>
+<li><a href="#28-scenario-design-a-cross-platform-ui-framework">Scenario: Design a Cross-Platform UI Framework.</a></li>
+<li><a href="#29-scenario-implement-undoredo-in-a-text-editor">Scenario: Implement Undo/Redo in a Text Editor.</a></li>
+<li><a href="#30-why-is-singleton-often-considered-an-anti-pattern">Why is Singleton often considered an Anti-Pattern?</a></li>
+</ol>
+<hr />
+<h2 id="creational-patterns">Creational Patterns</h2>
+<h3 id="1-what-is-the-singleton-pattern-and-when-should-it-be-used">1. What is the Singleton Pattern and when should it be used?</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Singleton Pattern</strong> ensures that a class has only one instance and provides a global point of access to it.</p>
+<ul>
+<li><strong>Key usage:</strong></li>
+<li>Logging services.</li>
+<li>Database connection pools.</li>
+<li>Configuration settings managers.</li>
+<li><strong>Implementation:</strong> Usually involves a private static instance variable, a private constructor, and a public static method (<code>getInstance</code>) that returns the instance. Thread safety is a critical consideration (e.g., using double-checked locking).</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="2-explain-the-factory-method-pattern">2. Explain the Factory Method Pattern.</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Factory Method Pattern</strong> defines an interface for creating an object, but lets subclasses decide which class to instantiate. Factory Method lets a class defer instantiation to subclasses.</p>
+<ul>
+<li><strong>Key usage:</strong></li>
+<li>When a class doesn't know in advance what class of objects it must create.</li>
+<li>When a class wants its subclasses to specify the objects it creates.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="3-what-is-the-difference-between-abstract-factory-and-factory-method">3. What is the difference between Abstract Factory and Factory Method?</h3>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Factory Method</strong> relies on inheritance: object creation is delegated to subclasses which implement the factory method to create objects.</li>
+<li><strong>Abstract Factory</strong> relies on object composition: object creation is implemented in methods exposed in the factory interface.</li>
+<li><strong>Scope:</strong> Factory Method creates a single type of object, whereas Abstract Factory creates families of related or dependent objects (e.g., a UI toolkit creating Buttons, Windows, and Scrollbars for Windows vs. MacOS).</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="4-describe-the-builder-pattern">4. Describe the Builder Pattern.</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Builder Pattern</strong> separates the construction of a complex object from its representation so that the same construction process can create different representations.</p>
+<ul>
+<li><strong>Key usage:</strong></li>
+<li>Constructing complex objects with many optional parameters (avoids &quot;telescoping constructor&quot; anti-pattern).</li>
+<li>Creating immutable objects that require complex initialization steps.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="5-what-is-the-prototype-pattern">5. What is the Prototype Pattern?</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Prototype Pattern</strong> specifies the kinds of objects to create using a prototypical instance, and creates new objects by copying this prototype.</p>
+<ul>
+<li><strong>Key usage:</strong></li>
+<li>When the cost of creating a new object from scratch is expensive (e.g., database operations).</li>
+<li>Deep copy vs. Shallow copy is a key concept here.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="structural-patterns">Structural Patterns</h2>
+<h3 id="6-what-is-the-adapter-pattern">6. What is the Adapter Pattern?</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Adapter Pattern</strong> converts the interface of a class into another interface the clients expect. Adapter lets classes work together that couldn't otherwise because of incompatible interfaces.</p>
+<ul>
+<li><strong>Example:</strong> A card reader acting as an adapter between a memory card and a computer's USB port.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="7-explain-the-bridge-pattern">7. Explain the Bridge Pattern.</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Bridge Pattern</strong> decouples an abstraction from its implementation so that the two can vary independently.</p>
+<ul>
+<li><strong>Structure:</strong> It involves an <code>Abstraction</code> interface and an <code>Implementor</code> interface. The Abstraction maintains a reference to the Implementor.</li>
+<li><strong>Benefits:</strong> Changes in the implementation don't affect the abstraction and vice versa.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="8-what-is-the-composite-pattern">8. What is the Composite Pattern?</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Composite Pattern</strong> composes objects into tree structures to represent part-whole hierarchies. Composite lets clients treat individual objects and compositions of objects uniformly.</p>
+<ul>
+<li><strong>Example:</strong> A file system where directories can contain files or other directories. <code>File</code> and <code>Directory</code> both implement a common <code>FileSystemComponent</code> interface.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="9-describe-the-decorator-pattern-and-how-it-differs-from-inheritance">9. Describe the Decorator Pattern and how it differs from inheritance.</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Decorator Pattern</strong> attaches additional responsibilities to an object dynamically. Decorators provide a flexible alternative to subclassing for extending functionality.</p>
+<ul>
+<li><strong>Difference from Inheritance:</strong> Inheritance extends behavior at compile-time and applies to the entire class. Decorators extend behavior at runtime and can be applied to individual objects.</li>
+<li><strong>Example:</strong> Buffered streams in Java I/O (<code>BufferedReader</code> wraps <code>FileReader</code>).</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="10-what-is-the-facade-pattern">10. What is the Facade Pattern?</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Facade Pattern</strong> provides a unified interface to a set of interfaces in a subsystem. Facade defines a higher-level interface that makes the subsystem easier to use.</p>
+<ul>
+<li><strong>Key usage:</strong> hiding the complexity of a library or API behind a simpler interface.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="11-explain-the-flyweight-pattern">11. Explain the Flyweight Pattern.</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Flyweight Pattern</strong> uses sharing to support large numbers of fine-grained objects efficiently.</p>
+<ul>
+<li><strong>Mechanism:</strong> Separates &quot;intrinsic&quot; state (shared, context-independent) from &quot;extrinsic&quot; state (unique, context-dependent). Only intrinsic state is stored in the object; extrinsic state is passed in by the client.</li>
+<li><strong>Example:</strong> Representing characters in a text document where the font/glyph is shared, but position is extrinsic.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="12-what-is-the-proxy-pattern">12. What is the Proxy Pattern?</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Proxy Pattern</strong> provides a surrogate or placeholder for another object to control access to it.</p>
+<ul>
+<li><strong>Types:</strong></li>
+<li><strong>Remote Proxy:</strong> Represents an object in a different address space.</li>
+<li><strong>Virtual Proxy:</strong> Creates expensive objects on demand (lazy loading).</li>
+<li><strong>Protection Proxy:</strong> Controls access rights to the original object.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="behavioral-patterns">Behavioral Patterns</h2>
+<h3 id="13-what-is-the-chain-of-responsibility-pattern">13. What is the Chain of Responsibility Pattern?</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Chain of Responsibility Pattern</strong> avoids coupling the sender of a request to its receiver by giving more than one object a chance to handle the request. It chains the receiving objects and passes the request along the chain until an object handles it.</p>
+<ul>
+<li><strong>Example:</strong> Exception handling (try-catch blocks), Event bubbling in UI frameworks.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="14-explain-the-command-pattern">14. Explain the Command Pattern.</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Command Pattern</strong> encapsulates a request as an object, thereby letting you parameterize clients with different requests, queue or log requests, and support undoable operations.</p>
+<ul>
+<li><strong>Components:</strong> Command Interface, Concrete Command, Receiver, Invoker.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="15-what-is-the-interpreter-pattern">15. What is the Interpreter Pattern?</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Interpreter Pattern</strong> given a language, defines a represention for its grammar along with an interpreter that uses the representation to interpret sentences in the language.</p>
+<ul>
+<li><strong>Usage:</strong> SQL parsers, compiler expression evaluation.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="16-describe-the-iterator-pattern">16. Describe the Iterator Pattern.</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Iterator Pattern</strong> provides a way to access the elements of an aggregate object sequentially without exposing its underlying representation.</p>
+<ul>
+<li><strong>Benefit:</strong> Supports uniform traversal across different collection types (List, Set, Tree) via a common interface (<code>hasNext()</code>, <code>next()</code>).</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="17-what-is-the-mediator-pattern">17. What is the Mediator Pattern?</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Mediator Pattern</strong> defines an object that encapsulates how a set of objects interact. Mediator promotes loose coupling by keeping objects from referring to each other explicitly, and it lets you vary their interaction independently.</p>
+<ul>
+<li><strong>Analogy:</strong> An Air Traffic Control tower acts as a mediator for airplanes (colleagues) which do not communicate directly with each other.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="18-explain-the-memento-pattern">18. Explain the Memento Pattern.</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Memento Pattern</strong> captures and externalizes an object's internal state so that the object can be restored to this state later, without violating encapsulation.</p>
+<ul>
+<li><strong>Key usage:</strong> Undo/Redo functionality in editors.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="19-what-is-the-observer-pattern">19. What is the Observer Pattern?</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Observer Pattern</strong> defines a one-to-many dependency between objects so that when one object changes state, all its dependents are notified and updated automatically.</p>
+<ul>
+<li><strong>Example:</strong> Model-View-Controller (MVC) architecture, Event Listeners.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="20-describe-the-state-pattern">20. Describe the State Pattern.</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>State Pattern</strong> allows an object to alter its behavior when its internal state changes. The object will appear to change its class.</p>
+<ul>
+<li><strong>Implementation:</strong> State-specific behavior is extracted into separate State classes. The context object delegates behavior updates to the current State object.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="21-what-is-the-strategy-pattern">21. What is the Strategy Pattern?</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Strategy Pattern</strong> defines a family of algorithms, encapsulates each one, and makes them interchangeable. Strategy lets the algorithm vary independently from clients that use it.</p>
+<ul>
+<li><strong>Difference from State:</strong> Strategy is usually about <em>how</em> something is done (algorithm), whereas State is about <em>what</em> an object is (state of being). Strategy is often passed in once; State transitions over time.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="22-explain-the-template-method-pattern">22. Explain the Template Method Pattern.</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Template Method Pattern</strong> defines the skeleton of an algorithm in an operation, deferring some steps to subclasses. Template Method lets subclasses redefine certain steps of an algorithm without changing the algorithm's structure.</p>
+<ul>
+<li><strong>Keywords:</strong> Hooks, invariant steps (in base class), variant steps (abstract methods).</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="23-what-is-the-visitor-pattern">23. What is the Visitor Pattern?</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Visitor Pattern</strong> represents an operation to be performed on the elements of an object structure. Visitor lets you define a new operation without changing the classes of the elements on which it operates.</p>
+<ul>
+<li><strong>Mechanism:</strong> Double dispatch. <code>Element.accept(Visitor)</code> calls <code>Visitor.visit(Element)</code>.</li>
+<li><strong>Usage:</strong> Performing operations (exporting, validating) on complex object structures like abstract syntax trees.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="advanced-questions-sde-2-3-level">Advanced Questions (SDE-2/3 Level)</h2>
+<h3 id="24-what-is-the-difference-between-proxy-decorator-and-adapter">24. What is the difference between Proxy, Decorator, and Adapter?</h3>
+<p><strong>Answer:</strong></p>
+<p>While all three are structural patterns that &quot;wrap&quot; an object, their <strong>intent</strong> differs significantly:</p>
+<ul>
+<li><strong>Adapter</strong>: Changes the interface of an existing object to match another interface. It makes things work together that couldn't otherwise. <em>Intent: Compatibility.</em></li>
+<li><strong>Decorator</strong>: Adds new responsibilities/behavior to an object dynamically without changing its interface. It supports recursive composition. <em>Intent: Extensibility.</em></li>
+<li><strong>Proxy</strong>: Controls access to an object. It maintains the same interface as the real subject. It's used for lazy loading, access control, logging, etc. <em>Intent: Control.</em></li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="25-how-do-you-implement-a-thread-safe-singleton">25. How do you implement a Thread-Safe Singleton?</h3>
+<p><strong>Answer:</strong></p>
+<p>In C#, the standard implementations are:</p>
+<ol>
+<li><strong>Double-Checked Locking</strong>: Using <code>lock</code> inside a null check to avoid locking overhead once the instance is created.</li>
+<li><strong>Static Initialization (Lazy&lt;T&gt;)</strong>: Using .NET's <code>Lazy&lt;T&gt;</code> type is the preferred, modern, thread-safe way.</li>
+</ol>
+<p><strong>Double-Checked Locking Example:</strong></p>
+<pre><code>private static Singleton _instance;
+private static readonly object _lock = new object();
+
+public static Singleton Instance {
+    get {
+        if (_instance == null) {
+            lock (_lock) {
+                if (_instance == null) {
+                    _instance = new Singleton();
+                }
+            }
+        }
+        return _instance;
+    }
+}</code></pre>
+<p><strong>Lazy&lt;T&gt; Example (Preferred):</strong></p>
+<pre><code>private static readonly Lazy&lt;Singleton&gt; _lazy = new Lazy&lt;Singleton&gt;(() =&gt; new Singleton());
+public static Singleton Instance =&gt; _lazy.Value;</code></pre>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="26-what-is-the-lapsed-listener-problem-in-the-observer-pattern">26. What is the &quot;Lapsed Listener&quot; problem in the Observer Pattern?</h3>
+<p><strong>Answer:</strong></p>
+<p>The <strong>Lapsed Listener Problem</strong> is a memory leak that occurs when an observer subscribes to a subject but never unsubscribes.</p>
+<ul>
+<li><strong>Cause</strong>: The subject holds a strong reference to the observer in its list of subscribers. Even if the observer is no longer needed elsewhere in the app, the Garbage Collector (GC) cannot reclaim it because the subject still &quot;points&quot; to it.</li>
+<li><strong>Solution</strong>:</li>
+<li>Explicitly call <code>Detach()</code> or <code>Unsubscribe()</code> when the observer is disposed.</li>
+<li>Use <strong>Weak References</strong> used in the subject implementation (e.g., <code>WeakEventManager</code> in WPF) so the GC can collect subscribers even if they haven't explicitly unsubscribed.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="27-deep-copy-vs-shallow-copy-in-prototype-pattern">27. Deep Copy vs. Shallow Copy in Prototype Pattern?</h3>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Shallow Copy</strong>: Copies the object's top-level structure. Value types (int, bool) are copied, but reference types (objects, lists) are shared. If you modify a shared list in the copy, the original is also affected. C#'s <code>MemberwiseClone()</code> performs a shallow copy.</li>
+<li><strong>Deep Copy</strong>: Recursively copies the object and all objects it references. The new object is completely independent.</li>
+<li><strong>Implementation</strong>: Deep copy usually requires custom logic (serializing/deserializing to JSON, or recursively calling <code>Clone()</code> on child objects).</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="28-scenario-design-a-cross-platform-ui-framework">28. Scenario: Design a Cross-Platform UI Framework.</h3>
+<p><strong>Answer:</strong></p>
+<p><strong>Pattern: Abstract Factory + Bridge.</strong></p>
+<ul>
+<li><strong>Challenge</strong>: You need to render buttons, windows, and text boxes on Windows, macOS, and Linux.</li>
+<li><strong>Solution</strong>:</li>
+<li>Use <strong>Abstract Factory</strong> (<code>IGUIFactory</code>) to create families of components (<code>CreateButton()</code>, <code>CreateWindow()</code>).</li>
+<li>Concrete factories (<code>WindowsFactory</code>, <code>MacFactory</code>) return platform-specific implementations.</li>
+<li>Use <strong>Bridge</strong> if the components themselves have complex logic that needs to vary independently of the platform implementation.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="29-scenario-implement-undo-redo-in-a-text-editor">29. Scenario: Implement Undo/Redo in a Text Editor.</h3>
+<p><strong>Answer:</strong></p>
+<p><strong>Pattern: Command + Memento.</strong></p>
+<ul>
+<li><strong>Command</strong>: Encapsulate every user action (Type 'A', Delete line, Bold text) as a Command object with <code>Execute()</code> and <code>Undo()</code> methods. Store these commands in a <code>History</code> stack.</li>
+<li><strong>Memento</strong>: For complex state changes where calculating the reverse operation is hard, use Memento to save a snapshot of the state before the command executes. The <code>Undo()</code> method effectively restores that snapshot.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<h3 id="30-why-is-singleton-often-considered-an-anti-pattern">30. Why is Singleton often considered an Anti-Pattern?</h3>
+<p><strong>Answer:</strong></p>
+<p>Singleton is controversial and often avoided in modern development because:</p>
+<ol>
+<li><strong>Global State</strong>: It introduces global state, which hides dependencies. A class using a Singleton hides the fact that it needs that resource, making the API definition dishonest.</li>
+<li><strong>Testing</strong>: Singletons are hard to mock in unit tests. You can't easily swap out a real DatabaseSingleton with a MockDatabase for testing.</li>
+<li><strong>Tight Coupling</strong>: It tightly couples code to a specific implementation.</li>
+</ol>
+<ul>
+<li><strong>Alternative</strong>: Use <strong>Dependency Injection (DI)</strong>. Register the class as a &quot;Singleton&quot; in the DI container (state lifetime management) and inject it via constructor. This keeps the class itself testable and loosely coupled.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p></article>
+        <div class="pager">
+          <a href="../creational-singleton/index.html">← Singleton Pattern</a>
+          <a href="../language-comparison/index.html">Design Patterns: C# vs Java vs C++ →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>GoF Patterns is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Chain of Responsibility Pattern","track":"Behavioral","text":"# Chain of Responsibility Pattern ## Definition The **Chain of Responsibility Pattern** is a behavioral design pattern that lets you pass requests along a chain of handlers. Upon r","url":"../behavioral-chain-of-responsibility/index.html"},{"title":"Command Pattern","track":"Behavioral","text":"# Command Pattern ## Definition The **Command Pattern** is a behavioral design pattern that turns a request into a stand-alone object that contains all information about the reques","url":"../behavioral-command/index.html"},{"title":"Interpreter Pattern","track":"Behavioral","text":"# Interpreter Pattern ## Definition The **Interpreter Pattern** is a behavioral design pattern that defines a grammatical representation for a language and provides an interpreter ","url":"../behavioral-interpreter/index.html"},{"title":"Iterator Pattern","track":"Behavioral","text":"# Iterator Pattern ## Definition The **Iterator Pattern** is a behavioral design pattern that lets you traverse elements of a collection without exposing its underlying representat","url":"../behavioral-iterator/index.html"},{"title":"Mediator Pattern","track":"Behavioral","text":"# Mediator Pattern ## Definition The **Mediator Pattern** is a behavioral design pattern that lets you reduce chaotic dependencies between objects. The pattern restricts direct com","url":"../behavioral-mediator/index.html"},{"title":"Memento Pattern","track":"Behavioral","text":"# Memento Pattern ## Definition The **Memento Pattern** is a behavioral design pattern that lets you save and restore the previous state of an object without revealing the details ","url":"../behavioral-memento/index.html"},{"title":"Observer Pattern","track":"Behavioral","text":"# Observer Pattern ## Definition The **Observer Pattern** is a behavioral design pattern that lets you define a subscription mechanism to notify multiple objects about any events t","url":"../behavioral-observer/index.html"},{"title":"State Pattern","track":"Behavioral","text":"# State Pattern ## Definition The **State Pattern** is a behavioral design pattern that lets an object alter its behavior when its internal state changes. It appears as if the obje","url":"../behavioral-state/index.html"},{"title":"Strategy Pattern","track":"Behavioral","text":"# Strategy Pattern ## Definition The **Strategy Pattern** is a behavioral design pattern that lets you define a family of algorithms, put each of them into a separate class, and ma","url":"../behavioral-strategy/index.html"},{"title":"Template Method Pattern","track":"Behavioral","text":"# Template Method Pattern ## Definition The **Template Method Pattern** is a behavioral design pattern that defines the skeleton of an algorithm in the superclass but lets subclass","url":"../behavioral-template-method/index.html"},{"title":"Visitor Pattern","track":"Behavioral","text":"# Visitor Pattern ## Definition The **Visitor Pattern** is a behavioral design pattern that lets you separate algorithms from the objects on which they operate. It allows you to ad","url":"../behavioral-visitor/index.html"},{"title":"Abstract Factory Pattern","track":"Creational","text":"# Abstract Factory Pattern ## Definition The **Abstract Factory Pattern** provides an interface for creating families of related or dependent objects without specifying their concr","url":"../creational-abstract-factory/index.html"},{"title":"Builder Pattern","track":"Creational","text":"# Builder Pattern ## Definition The **Builder Pattern** is a creational design pattern that lets you construct complex objects step by step. The pattern allows you to produce diffe","url":"../creational-builder/index.html"},{"title":"Factory Method Pattern","track":"Creational","text":"# Factory Method Pattern ## Definition The **Factory Method Pattern** defines an interface for creating an object, but lets subclasses decide which class to instantiate. Factory Me","url":"../creational-factory-method/index.html"},{"title":"Prototype Pattern","track":"Creational","text":"# Prototype Pattern ## Definition The **Prototype Pattern** is a creational design pattern that lets you copy existing objects without making your code dependent on their classes. ","url":"../creational-prototype/index.html"},{"title":"Singleton Pattern","track":"Creational","text":"# Singleton Pattern ## Definition The **Singleton Pattern** ensures that a class has only one instance and provides a global point of access to that instance. It is one of the simp","url":"../creational-singleton/index.html"},{"title":"Design Patterns Interview Questions & Answers","track":"Overview","text":"# Design Patterns Interview Questions & Answers This guide covers common interview questions related to the Gang of Four (GoF) Design Patterns. It is divided into Creational, Struc","url":"./index.html"},{"title":"Design Patterns: C# vs Java vs C++","track":"Overview","text":"# Design Patterns: C# vs Java vs C++ This document highlights key differences in implementing standard design patterns across these three languages. While the abstract concepts rem","url":"../language-comparison/index.html"},{"title":"GoF Design Patterns Implementation","track":"Overview","text":"# GoF Design Patterns Implementation Welcome to the Gang of Four Design Patterns repository. This guide covers all 23 patterns grouped as Creational, Structural, and Behavioral, wi","url":"../readme/index.html"},{"title":"Adapter Pattern","track":"Structural","text":"# Adapter Pattern ## Definition The **Adapter Pattern** is a structural design pattern that allows objects with incompatible interfaces to collaborate. It acts as a wrapper between","url":"../structural-adapter/index.html"},{"title":"Bridge Pattern","track":"Structural","text":"# Bridge Pattern ## Definition The **Bridge Pattern** is a structural design pattern that lets you split a large class or a set of closely related classes into two separate hierarc","url":"../structural-bridge/index.html"},{"title":"Composite Pattern","track":"Structural","text":"# Composite Pattern ## Definition The **Composite Pattern** is a structural design pattern that lets you compose objects into tree structures and then work with these structures as","url":"../structural-composite/index.html"},{"title":"Decorator Pattern","track":"Structural","text":"# Decorator Pattern ## Definition The **Decorator Pattern** is a structural design pattern that lets you attach new behaviors to objects by placing them inside special wrapper obje","url":"../structural-decorator/index.html"},{"title":"Facade Pattern","track":"Structural","text":"# Facade Pattern ## Definition The **Facade Pattern** is a structural design pattern that provides a simplified interface to a library, a framework, or any other complex set of cla","url":"../structural-facade/index.html"},{"title":"Flyweight Pattern","track":"Structural","text":"# Flyweight Pattern ## Definition The **Flyweight Pattern** is a structural design pattern that lets you fit more objects into the available amount of RAM by sharing common parts o","url":"../structural-flyweight/index.html"},{"title":"Proxy Pattern","track":"Structural","text":"# Proxy Pattern ## Definition The **Proxy Pattern** is a structural design pattern that lets you provide a substitute or placeholder for another object. A proxy controls access to ","url":"../structural-proxy/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
